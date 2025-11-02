@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.post('/users' , createUser)
 
- router.get('/users/:id', getAllUser)
+ router.get('/users/', getAllUser)
 
  router.put('/users/:id', updateUser)
 

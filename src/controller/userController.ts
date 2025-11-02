@@ -1,68 +1,54 @@
-import {Request , Response} from 'express'
-import User , {user, UserDocument} from '../model/User';
-import {$log} from 'ts-log-debug'
+import { Request, Response } from "express";
+import * as UserService from "../services/userServices";
+import { logger } from "../utils/logger";
+import {createUserService} from '../services/userServices'
 
-export  const createUser = async (req : Request,res : Response)  => {
-    try {
-        const { name, email } = req.body;
-        console.log(name , email);
-        if (!name || !email) {
-            return res.status(400).json({ message: 'Name and email are required.' });
-        }
 
-        const newUser: UserDocument = new User({ name, email });
-        const savedUser = await newUser.save();
-        console.log(savedUser)
-        res.status(201).json(newUser);
-    } catch (err: any) {
-         return res.status(400).json({
-            "message" : "Email already exits"
-         })
-    }
+// the controller will take the request and then call the service (pass onm the req to service)
+// and then whatever service returns , it will return it to the client as response or else 
+// will go in catch and do the needfull
+
+
+export const createUser = async (req: Request, res: Response) => {
+  try {
+    logger.info("post request has been hit ")
+    const result = await createUserService(req.body); // calling the service 
+    res.status(201).json({
+      message : "user created successfully" ,
+      result : result
+    });
+    logger.info(`user has been created ${result}`)
+  } catch (err: any) {
+    res.status(400).json({ message: err.message });
+  }
 };
 
+export const getAllUser = async (req: Request, res: Response) => {
+  try {
+    const result = await UserService.getUserService();
+    res.status(200).json(result);
+  } catch (err: any) {
+    res.status(404).json({ message: err.message });
+  }
+};
 
-export const getAllUser = async(req : Request , res : Response)=>{
-    try{
-        const users: user[] = await User.find();
-        res.status(200).json(users);
-    }catch(err){
-        $log.warn("unable to fetch user")
-        console.log(err)
-        return res.status(400).json({"message" : "Something went wrong"})
-    }
-}
+export const updateUser = async (req: Request, res: Response) => {
+  try {
+    if(req.params.id === undefined) return res.json({"message" : "invalid"})
+    const result = await UserService.updateUserService(req.params.id, req.body);
+    res.status(200).json({message : "user updated successfully" , result : result});
+  } catch (err: any) {
+    res.status(400).json({ message: err.message });
+  }
+};
 
+export const deleteUser = async (req: Request, res: Response) => {
+  try {
+    if(req.params.id === undefined) return res.json({"message" : "invalid"})
+    await UserService.deleteUserService(req.params.id);
 
-export const updateUser = async(req : Request , res : Response)=>{
-    try{
-        const { id } = req.params; // user id from the url params 
-        const updatedData: Partial<user> = req.body; 
-
-        const user  = await User.findByIdAndUpdate(id , updatedData);
-        console.log(user)
-         if (!user) {
-      return res.status(404).json({ message: 'User not found' });
-      
-    }
-
-    res.status(200).json(user);
-    }catch(err){
-        console.log(err);
-    }
-}
-
-export const deleteUser = async(req:Request , res:Response)=>{
-    try{
-        const { id } = req.params; 
-
-    const deletedItem = await User.findByIdAndDelete(id); 
-    if (!deletedItem) {
-      return res.status(404).json({ message: 'User not found' });
-    }
-
-    res.status(200).json({ message: 'User deleted successfully', user: deletedItem });
-    }catch(err){
-        console.log(err)
-    }
-}
+    res.status(204).json({message : "user deleted sucessfully"});
+  } catch (err: any) {
+    res.status(400).json({ message: err.message });
+  }
+};

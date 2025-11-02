@@ -1,45 +1,17 @@
 {
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
+
+    "target": "ES2020", //while compiling ts , into which version of js 
+    "module": "nodenext", // which module system to use  
+    "moduleResolution": "NodeNext", // let ts resolves modules like node 
+   
      "rootDir": "./src",
      "outDir": "./dist",
-
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
-
-    // Other Outputs
-    //"sourceMap": true,
-    //"declaration": true,
-    //"declarationMap": true,
-
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
-    "strict": true,
-    "jsx": "react-jsx",
-    //"verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
+    "noUncheckedIndexedAccess": true, // dont assume there is value at that index , first check
+    "exactOptionalPropertyTypes": true,  // agar propery optiopnal hai toh mat do our aggr do toh it should be exact 
+    "strict": true, // for type checking 
+    "skipLibCheck": true,  // we use this, my major code will get check but node_modules type checking will not do 
   },
-  "include": ["./src/**/*" , "envionment.d.ts"]
+  "include": ["./src/**/*" ],
 }

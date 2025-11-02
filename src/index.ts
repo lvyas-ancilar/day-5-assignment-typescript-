@@ -1,26 +1,22 @@
-import express from 'express';
-import {Router} from 'express';
 import dotenv from 'dotenv'
-import dbConnect from './config/dbConnection';
-const app  = express()
 dotenv.config()
+import express from 'express';
+import dbConnect from './config/dbConnection';
+import userRoute from './routes/userRoutes'
 
- import userRoute from './routes/userRoutes'
-app.use(express.json())
+
+const app  = express()
+
+app.use(express.json()) // for parsing the json data coming from the client/frontend
 
 // connecting to mongo db cluster
 dbConnect()
 
-const PORT = process.env.PORT
 
-app.get('/' , (req,res)=>{
-    res.json({
-        "message" :"hello"
-    })
-})
+const PORT = process.env.PORT || 3000
 
 
- app.use('/' , userRoute)
+app.use('/' , userRoute) // routing 
 
 
 app.listen(PORT , ()=>{

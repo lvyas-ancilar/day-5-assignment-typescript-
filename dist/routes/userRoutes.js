@@ -7,7 +7,7 @@ const express_1 = __importDefault(require("express"));
 const userController_1 = require("../controller/userController");
 const router = express_1.default.Router();
 router.post('/users', userController_1.createUser);
-// router.get('/users/:id', )
-// router.put('/users/:id',)
-// router.delete('/users/:id', )
+router.get('/users/', userController_1.getAllUser);
+router.put('/users/:id', userController_1.updateUser);
+router.delete('/users/:id', userController_1.deleteUser);
 exports.default = router;
